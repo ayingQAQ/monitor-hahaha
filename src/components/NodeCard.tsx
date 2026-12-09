@@ -59,6 +59,7 @@ export function NodeCard({
       "var(--ochre)",
     ],
   ];
+  const trafficBase = node.traffic_base === 1000 ? 1000 : 1024;
   const days = node.expires_in !== undefined ? node.expires_in : daysUntil(node.expires_at);
   const neverReported = node.last_seen_ago !== undefined
     ? node.last_seen_ago === null
@@ -120,9 +121,9 @@ export function NodeCard({
       <div className="traffic-note">
         <span>本月已用</span>
         <strong>
-          {bytes(usage(node))}
+          {bytes(usage(node), undefined, trafficBase)}
           {node.traffic_limit > 0
-            ? ` / ${bytes(node.traffic_limit)}`
+            ? ` / ${bytes(node.traffic_limit, undefined, trafficBase)}`
             : " / 不限量"}
         </strong>
       </div>

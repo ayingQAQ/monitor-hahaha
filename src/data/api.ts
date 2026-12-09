@@ -57,6 +57,8 @@ export type Node = {
    */
   expires_in?: number | null;
   traffic_limit: number;
+  /** Merchant traffic unit base, absent on Hub versions before 1.6.0. */
+  traffic_base?: 1000 | 1024;
   traffic_mode: string;
   traffic_reset_day: number;
   total_rx: number;
